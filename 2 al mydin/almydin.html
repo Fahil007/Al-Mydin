@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Al Mydin Sdn Bhd – Luxury restaurant in Brunei offering premium dining experience.">
+<meta name="keywords" content="Al Mydin, Al Mydin Sdn Bhd, Luxury Restaurant Brunei">
+<meta name="author" content="Al Mydin Sdn Bhd">
+
+
+<title>Al Mydin Sdn Bhd | Luxury Restaurant in Brunei</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Poppins&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins;background:#0b0b0b;color:#fff}
+/* PRELOADER */
+#preloader{
+  position:fixed;
+  inset:0;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:99999;
+}
+.pre-logo-img{
+  width:160px;
+  max-width:70%;
+  animation:blink 1.5s infinite;
+}
+@keyframes blink{
+  0%{opacity:.3}
+  50%{opacity:1}
+  100%{opacity:.3}
+}
+
+/* HEADER */
+header{
+position:fixed;top:0;width:100%;z-index:1000;
+display:flex;justify-content:space-between;align-items:center;
+padding:15px 40px;background:rgba(0,0,0,.8);backdrop-filter:blur(10px)
+}
+.logo{font-family:Cinzel;color:gold;font-size:1.8rem}
+nav a{color:#fff;margin-left:25px;text-decoration:none}
+
+/* HERO */
+.hero{
+height:100vh;
+background:url('https://images.unsplash.com/photo-1544025162-d76694265947') center/cover;
+display:flex;align-items:center;justify-content:center;
+}
+.hero-frame{
+border:2px solid rgba(255,215,0,.5);
+padding:60px;
+border-radius:30px;
+background:rgba(0,0,0,.55);
+text-align:center;
+box-shadow:0 0 40px rgba(255,215,0,.25)
+}
+.hero h1{
+font-family:Cinzel;
+color:gold;
+font-size:4rem;
+margin-bottom:15px
+}
+.hero-points{
+display:flex;
+justify-content:center;
+gap:30px;
+margin-bottom:25px
+}
+.hero-points span{
+border:1px solid gold;
+padding:8px 18px;
+border-radius:20px;
+color:#fff;
+font-size:.95rem
+}
+.hero a{
+display:inline-block;
+background:gold;
+color:#000;
+padding:12px 28px;
+border-radius:30px;
+text-decoration:none;
+font-weight:600
+}
+
+/* SECTION */
+section{padding:120px 60px}
+.frame{
+border:1px solid rgba(255,215,0,.25);
+border-radius:25px;padding:50px;background:rgba(255,255,255,.04)
+}
+.section-title{
+text-align:center;
+font-family:Cinzel;
+color:gold;
+font-size:2.5rem;
+margin-bottom:40px
+}
+
+/* ABOUT */
+.about-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center
+}
+.about-grid img{
+width:80%;
+border-radius:20px;
+margin:auto
+}
+
+/* BRANCHES */
+.branches{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px
+}
+.branch{
+background:#111;
+border-radius:20px;
+padding:15px;
+text-align:center
+}
+.branch img{
+width:100%;
+aspect-ratio:1/1;
+object-fit:cover;
+border-radius:15px
+}
+.branch h4{color:gold;margin-top:10px}
+.branch p{font-size:.9rem;color:#aaa}
+.branch .icons a{
+margin:0 6px;
+color:gold;
+font-size:16px
+}
+
+/* MENU — NOT TOUCHED */
+.menu{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:25px
+}
+.menu-card{
+background:#151515;border-radius:20px;overflow:hidden;text-align:center
+}
+.menu-card img{
+width:100%;
+aspect-ratio:1/1;
+object-fit:cover
+}
+.menu-card h4{color:gold;margin:10px}
+.menu-card p{color:#aaa;margin-bottom:10px}
+/* SMOOTH SCROLL ANIMATION – NO LAG */
+.reveal{
+  opacity:0;
+  transform:translate3d(0,40px,0);
+  transition:opacity .7s ease, transform .7s ease;
+  will-change:opacity, transform;
+}
+.reveal.active{
+  opacity:1;
+  transform:translate3d(0,0,0);
+}
+
+
+/* GALLERY */
+.gallery-wrap{position:relative}
+.slider{
+display:flex;
+overflow-x:auto;
+gap:20px;
+scroll-behavior:smooth
+}
+.slider img{
+min-width:280px;
+height:220px;
+object-fit:cover;
+border-radius:20px
+}
+.gallery-btn{
+position:absolute;
+top:45%;
+background:gold;
+border:none;
+padding:10px;
+border-radius:50%;
+cursor:pointer
+}
+.left{left:-20px}
+.right{right:-20px}
+@media(max-width:768px){
+  .hero h1{font-size:2.2rem}
+  .hero-frame{padding:35px}
+  section{padding:90px 25px}
+}
+html, body{
+  scroll-behavior:smooth;
+  overscroll-behavior:contain;
+}
+
+*{
+  -webkit-tap-highlight-color:transparent;
+}
+
+.hero, section, footer{
+  transform:translateZ(0);
+}
+
+
+
+/* EXPERIENCE */
+.experience{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:30px
+}
+.ex-box{
+background:#111;
+border-radius:20px;
+padding:30px;
+text-align:center
+}
+.ex-box i{font-size:40px;color:gold;margin-bottom:15px}
+.ex-box h4{color:gold;margin-bottom:10px}
+
+/* SOCIAL */
+.social{
+position:fixed;
+right:20px;
+bottom:20px;
+display:flex;
+flex-direction:column;
+gap:15px
+}
+.social a{
+background:gold;
+color:#000;
+padding:12px;
+border-radius:50%;
+font-size:18px
+}
+.lux-footer{
+background:#000;
+padding:70px 60px;
+border-top:1px solid rgba(255,215,0,.3)
+}
+.lux-footer-wrap{
+display:grid;
+grid-template-columns:2fr 1.5fr 1.5fr;
+gap:50px;
+align-items:flex-start
+}
+.lux-footer-brand h2{
+font-family:Cinzel;
+font-size:2.4rem;
+color:gold;
+margin-bottom:10px
+}
+.lux-footer-brand p{
+color:#bbb;
+max-width:320px;
+line-height:1.6
+}
+.lux-social{
+display:flex;
+gap:15px;
+margin-top:20px
+}
+.lux-social a{
+width:42px;
+height:42px;
+border:1px solid gold;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+color:gold;
+font-size:18px;
+transition:.3s
+}
+.lux-social a:hover{
+background:gold;
+color:#000
+}
+.lux-footer-info h4{
+color:gold;
+font-size:1.2rem;
+margin-bottom:15px
+}
+.lux-footer-info p{
+color:#aaa;
+margin-bottom:8px;
+font-size:.95rem
+}
+.lux-footer-bottom{
+margin-top:50px;
+padding-top:20px;
+border-top:1px solid rgba(255,215,0,.2);
+color:#777;
+font-size:.9rem
+}
+
+@media(max-width:768px){
+.lux-footer-wrap{
+grid-template-columns:1fr
+}
+}
+
+
+
+</style>
+</head>
+
+<body>
+<div id="preloader">
+  <img src="WhatsApp Image 2025-11-28 at 11.54.34 AM.jpeg" alt="Al Mydin Logo" class="pre-logo-img">
+</div>
+
+<header>
+<div class="logo">AL MYDIN</div>
+<nav>
+<a href="#about">About</a>
+<a href="#branches">Branches</a>
+<a href="#menu">Menu</a>
+<a href="#gallery">Gallery</a>
+</nav>
+</header>
+<div class="frame reveal">
+
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-frame">
+<h1>Luxury Dining Experience</h1>
+
+<div class="hero-points">
+<span>Luxury</span>
+<span>Premium</span>
+<span>Best Quality in Brunei</span>
+</div>
+
+<a href="https://wa.me/6730000000" target="_blank">
+<i class="fab fa-whatsapp"></i> Order on WhatsApp
+</a>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="frame">
+<h2 class="section-title">About Us</h2>
+<div class="about-grid">
+<p>
+Al Mydin Sdn Bhd is a premium multi-branch luxury restaurant in Brunei,
+delivering authentic flavours with world-class hospitality.
+</p>
+<img src="unnamed (16).PNG">
+</div>
+</div>
+</section>
+
+<!-- BRANCHES -->
+<section id="branches">
+<div class="frame">
+<h2 class="section-title">Our Branches</h2>
+<div class="branches">
+
+<div class="branch">
+<img src="https://images.unsplash.com/photo-1555992336-03a23c7b20a4">
+<h4>Gadong</h4>
+<p>📞 +673 8123456</p>
+<div class="icons">
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-facebook"></i></a>
+</div>
+</div>
+
+<div class="branch">
+<img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1">
+<h4>Kiulap</h4>
+<p>📞 +673 8234567</p>
+<div class="icons">
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-facebook"></i></a>
+</div>
+</div>
+
+<div class="branch">
+<img src="https://images.unsplash.com/photo-1544025162-d76694265947">
+<h4>Kuala Belait</h4>
+<p>📞 +673 8345678</p>
+<div class="icons">
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-facebook"></i></a>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- MENU (UNCHANGED) -->
+<section id="menu">
+<div class="frame">
+<h2 class="section-title">Signature Menu</h2>
+<div class="menu">
+<!-- YOUR 20 MENU CARDS EXACT SAME -->
+ <div class="menu-card"><img src="https://images.unsplash.com/photo-1604908554168-4e25c42c03c6"><h4>Grilled Chicken</h4><p>BND 6.50</p></div>
+<div class="menu-card"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe"><h4>Mutton Briyani</h4><p>BND 7.80</p></div>
+<div class="menu-card"><img src="https://images.unsplash.com/photo-1553621042-f6e147245754"><h4>Seafood Platter</h4><p>BND 12.00</p></div>
+<div class="menu-card"><img src="https://images.unsplash.com/photo-1625943555419-56a2cb596640"><h4>Chicken Shawarma</h4><p>BND 4.50</p></div>
+<div class="menu-card"><img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0"><h4>Beef Kebab</h4><p>BND 5.80</p></div>
+<div class="menu-card"><img src="https://images.unsplash.com/photo-1605478580704-8f5e4d7c5a5b"><h4>Butter Chicken</h4><p>BND 7.20</p></div>
+<div class="menu-card"><img src="https://images.unsplash.com/photo-1601050690597-df0568f70950"><h4>Paneer Masala</h4><p>BND 6.00</p></div>
+<div class="menu-card"><img src="https://images.unsplash.com/photo-1589308078055-978f1d34f6fd"><h4>Chicken 65</h4><p>BND 5.50</p></div>
+<div class="menu-card"><img src="https://images.unsplash.com/photo-1608756687911-aa1599ab3e01"><h4>Fish Fry</h4><p>BND 6.80</p></div>
+<div class="menu-card"><img src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b"><h4>Mixed Fried Rice</h4><p>BND 5.00</p></div>
+
+<div class="menu-card"><img src="https://images.unsplash.com/photo-1625943555419-56a2cb596640"><h4>Falafel Wrap</h4><p>BND 4.00</p></div>
+<div class="menu-card"><img src="https://images.unsplash.com/photo-1553621042-f6e147245754"><h4>Lamb Chops</h4><p>BND 10.50</p></div>
+<div class="menu-card"><img src="https://images.unsplash.com/photo-1605478580704-8f5e4d7c5a5b"><h4>Chicken Tikka</h4><p>BND 6.20</p></div>
+<div class="menu-card"><img src="https://images.unsplash.com/photo-1601050690597-df0568f70950"><h4>Veg Briyani</h4><p>BND 5.50</p></div>
+<div class="menu-card"><img src="https://images.unsplash.com/photo-1589308078055-978f1d34f6fd"><h4>Chicken Lollipop</h4><p>BND 5.80</p></div>
+<div class="menu-card"><img src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b"><h4>Egg Fried Rice</h4><p>BND 4.80</p></div>
+<div class="menu-card"><img src="https://images.unsplash.com/photo-1608756687911-aa1599ab3e01"><h4>Prawn Masala</h4><p>BND 8.50</p></div>
+<div class="menu-card"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe"><h4>Hyderabadi Dum Briyani</h4><p>BND 8.20</p></div>
+<div class="menu-card"><img src="https://images.unsplash.com/photo-1553621042-f6e147245754"><h4>Mixed Grill</h4><p>BND 13.00</p></div>
+<div class="menu-card"><img src="https://images.unsplash.com/photo-1604908554168-4e25c42c03c6"><h4>BBQ Chicken</h4><p>BND 6.90</p></div>
+
+</div>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+<div class="frame">
+<h2 class="section-title">Gallery</h2>
+<div class="gallery-wrap">
+<button class="gallery-btn left" onclick="scrollGallery(-300)">‹</button>
+<div class="slider" id="gallerySlider">
+<img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836">
+<img src="https://images.unsplash.com/photo-1552566626-52f8b828add9">
+<img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1">
+</div>
+<button class="gallery-btn right" onclick="scrollGallery(300)">›</button>
+</div>
+</div>
+</section>
+<section id="experience">
+  <div class="frame">
+    <h2 class="section-title">Perfect For Every Occasion</h2>
+
+    <div class="experience">
+      <div class="ex-box">
+        <i class="fas fa-users"></i>
+        <h4>Family Dining</h4>
+        <p>Warm ambience & quality food for families.</p>
+      </div>
+
+      <div class="ex-box">
+        <i class="fas fa-glass-cheers"></i>
+        <h4>Friends & Parties</h4>
+        <p>Best place for celebrations & gatherings.</p>
+      </div>
+
+      <div class="ex-box">
+        <i class="fas fa-building"></i>
+        <h4>Corporate Events</h4>
+        <p>Premium venue for meetings & business meals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="lux-footer">
+  <div class="lux-footer-wrap">
+
+    <!-- LEFT LOGO -->
+    <div class="lux-footer-brand">
+      <h2>AL MYDIN</h2>
+      <p>Premium luxury dining experience across Brunei.</p>
+
+      <div class="lux-social">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+      </div>
+    </div>
+
+    <!-- BRANCH INFO -->
+    <div class="lux-footer-info">
+      <h4>Our Branches</h4>
+      <p>Gadong – 📞 +673 8123456</p>
+      <p>Kiulap – 📞 +673 8234567</p>
+      <p>Jerudong – 📞 +673 8345678</p>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="lux-footer-info">
+      <h4>Contact</h4>
+      <p>✉ info@almydin.com</p>
+      <p>⏰ 10:00 AM – 11:30 PM</p>
+    </div>
+
+  </div>
+
+  <div class="lux-footer-bottom">
+    © 2026 Al Mydin Sdn Bhd. All Rights Reserved.
+  </div>
+</footer>
+
+
+<div class="social">
+<a href="https://wa.me/6730000000"><i class="fab fa-whatsapp"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+</div>
+
+<script>
+function scrollGallery(val){
+document.getElementById('gallerySlider').scrollBy({left:val,behavior:'smooth'});
+}
+window.addEventListener("load",()=>{
+  setTimeout(()=>{
+    document.getElementById("preloader").style.display="none";
+  },2000);
+});
+const observer = new IntersectionObserver(
+  (entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add("active");
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  {threshold:0.15}
+);
+
+document.querySelectorAll(".reveal").forEach(el=>{
+  observer.observe(el);
+});
+
+
+</script>
+
+</body>
+</html>
+
